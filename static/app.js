@@ -326,7 +326,7 @@ async function startCall() {
         JSON.stringify({
           type: "session.commentary.append",
           delegation_id: null,
-          content: `The call just connected. Greet the caller warmly right now as Aria, the receptionist for ${biz}, and ask how you can help today.`,
+          content: `The call just connected. Greet the caller warmly in 1-2 short sentences as Aria, the AI receptionist for ${biz}. Briefly mention that you can answer questions about the business or help book, reschedule, and cancel appointments, and ask how you can help today.`,
         })
       );
     };
