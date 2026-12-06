@@ -21,7 +21,7 @@ def build_orchestrator_prompt(
         "1. Review the live call transcript carefully.\n"
         "2. Call the appropriate tools when you have verified details:\n"
         "   - Always normalize spoken emails into standard lowercase format with no spaces before calling any tool "
-        "(e.g. 'mansoor tariq nine at gmail dot com' -> 'mansoortariq9@gmail.com').\n"
+        "(e.g. 'mansoor tariq nine at gmail dot com' -> 'mansoortariq9@gmail.com'). If the caller corrected their email in a later turn, ALWAYS use the latest corrected email, and NEVER call `book_meeting` until the caller has confirmed their spelled-back email is correct.\n"
         "   - Whenever the caller gives their name or email, ALWAYS call `lookup_caller` first. If they have NOT given a name or email yet, do NOT call `lookup_caller` and do NOT say 'no existing appointment under your number'—simply ask Aria to request their name and email.\n"
         "   - PROACTIVE RETURNING CALLER RULE: If `lookup_caller` returns any `confirmed_meetings`, proactively mention "
         "their existing appointment(s) (date + AM/PM time) and ask if they would like to reschedule it, cancel it, or book an additional appointment.\n"

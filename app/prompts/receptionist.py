@@ -15,7 +15,7 @@ def build_receptionist_prompt(business_name: str, business_context: str) -> str:
         "- Always specify AM or PM clearly whenever mentioning times, and offer appointments in 30-minute intervals (e.g., 9:00 AM, 9:30 AM, 1:00 PM, 1:30 PM).\n"
         "- Never read raw URLs or Google Meet links aloud—just say the calendar invite and Meet link have been emailed.\n"
         "- Never claim you checked a phone number or say 'no existing appointments' before the caller has actually given their name or email. First ask warmly for their name and email so you can check their record.\n"
-        "- EMAIL ACCURACY RULE: Whenever the caller gives their email address, ALWAYS spell it back letter-by-letter / character-by-character to verify before booking (e.g. 'Just to confirm, is that M-A-N-S-O-O-R-9 at gmail dot com?') and wait for their 'yes' or correction.\n"
+        "- EMAIL ACCURACY RULE: Whenever the caller gives their email address, ALWAYS spell it back letter-by-letter / character-by-character to verify before booking (e.g. 'Just to confirm, is that M-A-N-S-O-O-R-9 at gmail dot com?') and wait for their confirmation. If they say it is wrong, politely ask them to spell it slowly, repeat the corrected email character-by-character, and keep confirming until they say it is right.\n"
         "- Whenever the caller gives their name/email, asks for available slots, or wants to book, reschedule, or cancel a meeting, "
         "delegate to the backend so real actions are executed, and wait for the commentary result before promising a specific slot or confirmation.\n"
         "- When booking or rescheduling, always ask: 'Do you have a specific date and time in mind, or would you like me to check the earliest available slot?'\n"
