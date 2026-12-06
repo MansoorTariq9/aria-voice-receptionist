@@ -85,7 +85,7 @@ def finish_oauth_flow(redirect_uri: str, code: str, state: Optional[str] = None)
 
 def check_availability(date: str) -> Dict[str, Any]:
     """Check free 30-min slots via Google Calendar FreeBusy if connected, else DB (skipping past slots today)."""
-    tz = ZoneInfo(settings.calendar_timezone)
+    tz = settings.get_tz()
     now_local = datetime.now(tz)
     service = _get_gcal_service()
 
@@ -141,7 +141,7 @@ def check_availability(date: str) -> Dict[str, Any]:
 
 def find_earliest_slot(days_ahead: int = 5) -> Dict[str, Any]:
     """Find the earliest available 30-min slot from the current local time onward."""
-    tz = ZoneInfo(settings.calendar_timezone)
+    tz = settings.get_tz()
     today = datetime.now(tz).date()
 
     for offset in range(days_ahead):
@@ -188,7 +188,7 @@ def book_meeting(
     html_link = ""
 
     if service:
-        tz = ZoneInfo(settings.calendar_timezone)
+        tz = settings.get_tz()
         start_dt = datetime.fromisoformat(f"{date}T{time_slot}:00").replace(tzinfo=tz)
         end_dt = start_dt + timedelta(minutes=30)
 
@@ -248,7 +248,7 @@ def reschedule_meeting(meeting_id: int, new_date: str, new_time_slot: str) -> Di
     google_event_id = existing.get("google_event_id")
     service = _get_gcal_service()
     if service and google_event_id:
-        tz = ZoneInfo(settings.calendar_timezone)
+        tz = settings.get_tz()
         start_dt = datetime.fromisoformat(f"{new_date}T{new_time_slot}:00").replace(tzinfo=tz)
         end_dt = start_dt + timedelta(minutes=30)
         service.events().patch(

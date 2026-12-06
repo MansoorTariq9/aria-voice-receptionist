@@ -1,6 +1,7 @@
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from dotenv import load_dotenv
 
@@ -22,6 +23,12 @@ class Settings:
     db_path: Path = BASE_DIR / "receptionist.db"
     credentials_path: Path = BASE_DIR / "credentials.json"
     token_path: Path = BASE_DIR / "token.json"
+
+    def get_tz(self) -> ZoneInfo:
+        try:
+            return ZoneInfo(self.calendar_timezone.strip())
+        except ZoneInfoNotFoundError:
+            return ZoneInfo("UTC")
 
 
 settings = Settings()

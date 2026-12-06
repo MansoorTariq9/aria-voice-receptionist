@@ -1,5 +1,4 @@
 from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from app.core.config import settings
 
@@ -11,9 +10,10 @@ def build_orchestrator_prompt(
     current_stage: str,
 ) -> str:
     """Build the system prompt for the LangGraph specialist backend agent."""
-    now_local = datetime.now(ZoneInfo(settings.calendar_timezone)).strftime("%Y-%m-%d %I:%M %p (%A)")
+    tz = settings.get_tz()
+    now_local = datetime.now(tz).strftime("%Y-%m-%d %I:%M %p (%A)")
     return (
-        f"You are the backend {active_agent} for {business_name}. Current local time is {now_local} ({settings.calendar_timezone}).\n"
+        f"You are the backend {active_agent} for {business_name}. Current local time is {now_local} ({tz.key}).\n"
         f"Business Context: {business_context}\n"
         f"Current Pipeline Stage: {current_stage}\n\n"
         "You are assisting Aria (the live voice receptionist) via GPT-Live client delegation.\n"
