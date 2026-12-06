@@ -1,0 +1,10 @@
+.venv/
+.env
+.neon
+credentials.json
+token.json
+receptionist.db
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

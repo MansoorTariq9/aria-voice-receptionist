@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria · Autonomous AI Voice Receptionist</title>
+  <link rel="stylesheet" href="/static/styles.css?v=12" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>Aria</h1>
+          <p class="subtitle">Autonomous AI Voice Receptionist · Multi-Agent Scheduling & CRM</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="dbBadge" class="pill">CRM: Syncing...</span>
+        <a id="gcalBtn" href="/auth/google" class="pill" title="Calendar status">Calendar: Checking...</a>
+        <span id="statusBadge" class="pill idle"><span class="dot"></span>Idle</span>
+      </div>
+    </header>
+
+    <!-- Hero Animated Voice Orb + Call Controls -->
+    <section class="hero-card">
+      <div class="orb-stage">
+        <div id="voiceOrb" class="voice-orb idle">
+          <div class="orb-ring r1"></div>
+          <div class="orb-ring r2"></div>
+          <div class="orb-core">
+            <span id="orbLabel">ARIA</span>
+            <span id="callTimer" class="timer">00:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-info">
+        <h2 id="heroTitle">Ready to take your call</h2>
+        <p id="heroSub">Click below to start a real-time full-duplex voice conversation. Aria checks live calendar availability, remembers returning callers, and books, reschedules, or cancels appointments automatically.</p>
+        <div class="hero-actions">
+          <button id="callBtn" class="btn primary">Start Voice Call</button>
+          <div class="telemetry">
+            <div class="metric"><span>Active Agent</span><strong id="metricAgent">Standby</strong></div>
+            <div class="metric"><span>Latency</span><strong id="metricLatency">-- ms</strong></div>
+            <div class="metric"><span>Actions</span><strong id="metricDelegations">0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Agent State Pipeline -->
+    <section class="card pipeline-card">
+      <div class="stages" id="stagePipeline">
+        <span class="stage-pill active" data-stage="reception">1. Reception</span>
+        <span class="arrow">→</span>
+        <span class="stage-pill" data-stage="qualification">2. Qualification</span>
+        <span class="arrow">→</span>
+        <span class="stage-pill" data-stage="booking">3. Scheduling</span>
+        <span class="arrow">→</span>
+        <span class="stage-pill" data-stage="confirmed">4. Confirmed</span>
+        <span class="arrow">|</span>
+        <span class="stage-pill handoff" data-stage="handoff">Follow-Up Escalation</span>
+      </div>
+    </section>
+
+    <!-- Business & Niche Customization -->
+    <details class="card config-card" open>
+      <summary class="config-summary">Business & Niche Configuration</summary>
+      <div class="config-body">
+        <div class="config-grid">
+          <div>
+            <label for="nicheSelect">Niche Preset</label>
+            <select id="nicheSelect">
+              <option value="agency">SaaS / AI Agency</option>
+              <option value="clinic">Dental / Medical Clinic</option>
+              <option value="law">Law Firm</option>
+              <option value="realestate">Real Estate Agency</option>
+              <option value="custom">Custom Business...</option>
+            </select>
+          </div>
+          <div>
+            <label for="businessName">Business Name</label>
+            <input id="businessName" type="text" value="Apex AI Solutions" />
+          </div>
+        </div>
+        <div class="config-full">
+          <label for="businessContext">Business Details, Services & Hours</label>
+          <textarea id="businessContext" rows="2">AI & Software Consulting Agency. Services: Discovery calls, technical audits, and custom AI agent builds. Hours: Mon-Fri 9:00 AM - 5:00 PM.</textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Live Transcript + Agent Activity -->
+    <main class="grid">
+      <section class="card">
+        <h2>Live Conversation</h2>
+        <div id="transcript" class="feed">
+          <div class="empty">Start a voice call—Aria will greet you automatically and handle booking, rescheduling, or cancellations.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Agent Activity & Tool Trace</h2>
+        <div id="toolTrace" class="feed">
+          <div class="empty">Multi-agent routing, caller memory lookups, and calendar actions will stream here in real time.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Post-Call CRM Summary -->
+    <section class="card summary-card" id="summaryCard" style="display:none;">
+      <div class="bookings-header">
+        <h2>Post-Call CRM Summary & Webhook Payload</h2>
+        <span id="webhookBadge" class="pill">Webhook: --</span>
+      </div>
+      <pre id="summaryJson" class="json-box"></pre>
+    </section>
+
+    <!-- Booked Meetings -->
+    <section class="card bookings-card">
+      <div class="bookings-header">
+        <h2>Scheduled Appointments</h2>
+        <button id="refreshBtn" class="btn secondary">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Caller</th>
+              <th>Email</th>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Meeting Link</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="meetingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <audio id="remoteAudio" autoplay></audio>
+  <script src="/static/app.js?v=12"></script>
+</body>
+</html>
