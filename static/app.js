@@ -201,15 +201,9 @@ async function loadSystemStatus() {
     if (cal.connected) {
       gcalBtn.textContent = "Calendar: Synced";
       gcalBtn.className = "pill synced";
-      gcalBtn.removeAttribute("href");
-    } else if (cal.has_credentials) {
-      gcalBtn.textContent = "Connect Calendar";
-      gcalBtn.className = "pill warn";
-      gcalBtn.href = "/auth/google";
     } else {
-      gcalBtn.textContent = "Calendar: Local";
+      gcalBtn.textContent = "Calendar: Local Mode";
       gcalBtn.className = "pill warn";
-      gcalBtn.removeAttribute("href");
     }
   } catch {
     dbBadge.textContent = "CRM: Offline";
