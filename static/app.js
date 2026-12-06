@@ -2,7 +2,6 @@ const nicheSelect = document.getElementById("nicheSelect");
 const businessNameEl = document.getElementById("businessName");
 const businessContextEl = document.getElementById("businessContext");
 const callBtn = document.getElementById("callBtn");
-const refreshBtn = document.getElementById("refreshBtn");
 const statusBadge = document.getElementById("statusBadge");
 const dbBadge = document.getElementById("dbBadge");
 const gcalBtn = document.getElementById("gcalBtn");
@@ -11,7 +10,6 @@ const callTimerEl = document.getElementById("callTimer");
 const heroTitle = document.getElementById("heroTitle");
 const transcriptEl = document.getElementById("transcript");
 const toolTraceEl = document.getElementById("toolTrace");
-const meetingsBody = document.getElementById("meetingsBody");
 const remoteAudio = document.getElementById("remoteAudio");
 const metricAgent = document.getElementById("metricAgent");
 const metricLatency = document.getElementById("metricLatency");
@@ -211,39 +209,6 @@ async function loadSystemStatus() {
   }
 }
 
-async function loadMeetings() {
-  const res = await fetch("/api/meetings");
-  const data = await res.json();
-  meetingsBody.innerHTML = "";
-  for (const m of data.meetings) {
-    const tr = document.createElement("tr");
-    const cancelBtn =
-      m.status === "confirmed"
-        ? `<button class="btn mini-danger" onclick="cancelMeeting(${m.id})">Cancel</button>`
-        : "—";
-    const meetCell = m.meet_link
-      ? `<a href="${escapeHtml(m.meet_link)}" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:none;font-weight:600;">Join Meet ↗</a>`
-      : "—";
-    tr.innerHTML = `
-      <td>#${m.id}</td>
-      <td>${escapeHtml(m.caller_name)}</td>
-      <td>${escapeHtml(m.caller_email)}</td>
-      <td>${escapeHtml(m.title)}</td>
-      <td>${escapeHtml(m.date)}</td>
-      <td>${escapeHtml(m.time_slot)}</td>
-      <td>${meetCell}</td>
-      <td>${escapeHtml(m.status)}</td>
-      <td>${cancelBtn}</td>
-    `;
-    meetingsBody.appendChild(tr);
-  }
-}
-
-window.cancelMeeting = async (id) => {
-  await fetch(`/api/meetings/${id}`, { method: "DELETE" });
-  await loadMeetings();
-};
-
 async function handleDelegation(event) {
   const delegationId = event.delegation?.id || event.delegation_id || null;
   delegationCount += 1;
@@ -304,8 +269,6 @@ async function handleDelegation(event) {
         );
       }
     }
-
-    await loadMeetings();
   } catch (err) {
     appendFeed(toolTraceEl, "tool", "ORCHESTRATOR ERROR", err.message);
   }
@@ -441,6 +404,4 @@ callBtn.addEventListener("click", () => {
   else startCall();
 });
 
-refreshBtn.addEventListener("click", loadMeetings);
 loadSystemStatus();
-loadMeetings();

@@ -111,13 +111,3 @@ async def auth_google_callback(request: Request, code: str, state: Optional[str]
     redirect_uri = str(request.url_for("auth_google_callback"))
     calendar.finish_oauth_flow(redirect_uri, code, state=state)
     return RedirectResponse("/")
-
-
-@router.get("/api/meetings")
-async def get_meetings():
-    return {"meetings": database.list_meetings()}
-
-
-@router.delete("/api/meetings/{meeting_id}")
-async def delete_meeting(meeting_id: int):
-    return calendar.cancel_meeting(meeting_id)
